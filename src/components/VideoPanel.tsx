@@ -87,7 +87,7 @@ const VideoPanel = (props: VideoPanelProps) => {
   const disableVideo = () => {
     console.log('disableVideo')
     const video = videoRef.current
-    if (video && video.srcObject as MediaStream) {
+    if (video && video.srcObject instanceof MediaStream) {
       const mediaStream = video.srcObject as MediaStream
       mediaStream.getTracks().forEach(track => {
         track.stop()
