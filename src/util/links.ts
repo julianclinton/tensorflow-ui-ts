@@ -13,7 +13,7 @@ import HandPoseDetection from '../views/HandPoseDetection'
 //   component: React.ComponentType<any>
 // }
 
-export default TASK_LINKS = [
+export const TASK_LINKS = [
   {
     label: 'Body Pix (Legacy)',
     ref: '/bodypix',
