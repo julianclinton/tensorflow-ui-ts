@@ -1,33 +1,37 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react'
+import Container from 'react-bootstrap/Container'
+import Nav from 'react-bootstrap/Nav'
+import Navbar from 'react-bootstrap/Navbar'
+import NavDropdown from 'react-bootstrap/NavDropdown'
+import { Routes, Route } from 'react-router'
+import Home from './views/Home.jsx'
+import NotFoundPage from './views/NotFoundPage.jsx'
+import { TASK_LINKS } from './util/links.js'
+// import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Container fluid>
+        <Navbar bg="light" expand="lg">
+          <Navbar.Brand href="/">TensorFlow UI</Navbar.Brand>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav className="mr-auto">
+              <Nav.Link href="/">Home</Nav.Link>
+            </Nav>
+            <NavDropdown title="Tasks" id="basic-nav-dropdown">
+              { (TASK_LINKS as Array<any>).map((entry, i) => <NavDropdown.Item key={`task-menu-${i}`} href={entry.ref}>{entry.label}</NavDropdown.Item>) }
+            </NavDropdown>
+          </Navbar.Collapse>
+        </Navbar>      
+      </Container>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        { (TASK_LINKS as Array<any>).map((entry, i) => <Route key={`task-${i}`} path={entry.ref} element={React.createElement(entry.component)} />) }
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </>
   )
 }
